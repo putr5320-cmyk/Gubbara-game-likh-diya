@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<meta name="viewport" content="width=device-width">
+<title>Gubbare Phodo - game.html</title>
+<style>
+body{max-width:46rem;margin:2rem auto;padding:0 1rem;font:16px/1.6 system-ui,sans-serif;color:#1f1e1d;background:#fff;overflow-wrap:break-word}
+p,h1,h2,h3,h4,h5,h6,li,td,th,figcaption{unicode-bidi:plaintext}
+h1,h2,h3,h4,h5,h6{line-height:1.3}
+img{max-width:100%;height:auto}
+.crop{display:inline-block;position:relative;overflow:hidden;max-width:100%}
+.crop img{position:absolute;max-width:none}
+figure{margin:1.5rem 0}
+figcaption{color:#5e5d59;font-size:.875rem}
+[data-align=center]{display:block;margin-inline:auto;text-align:center}
+[data-align=right]{display:block;margin-left:auto;text-align:right}
+table{border-collapse:collapse;margin:1rem 0}
+th,td{border:1px solid #d1cfc5;padding:.4rem .6rem;vertical-align:top}
+th{background:#f5f4ed;text-align:start}
+table[data-door-borders] :is(th,td){border-width:0}
+table[data-door-borders=horizontal] :is(th,td){border-block-width:1px}
+pre,code{font-family:ui-monospace,monospace;font-size:.875em;background:#f5f4ed}
+pre{padding:1rem;white-space:pre-wrap}
+pre code{font-size:inherit}
+blockquote{margin-inline:0;padding-inline-start:1rem;border-inline-start:3px solid #d1cfc5}
+blockquote[data-callout]{position:relative;padding:10px 16px 10px 44px;border:0;border-radius:12px;background:14px 13px/20px no-repeat;color:#1f1e1d;color-scheme:light;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+blockquote[data-callout=info]{background-color:#e5effb;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%231757ac' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10' cy='10' r='7.376'/%3E%3Ccircle cx='10' cy='6.5' r='.375' fill='%231757ac'/%3E%3Cpath d='M10 9.63V13.38'/%3E%3C/svg%3E")}
+blockquote[data-callout=success]{background-color:#def2e0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23006c10' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10' cy='10' r='7.375'/%3E%3Cpath d='M6.75 10.375L9.25 13.125L13.25 7.375'/%3E%3C/svg%3E")}
+blockquote[data-callout=warning]{background-color:#fef6e3;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23794c02' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15.958 11.5L12.727 6.24C11.824 4.77 11.373 4.04 10.794 3.79C10.287 3.57 9.713 3.57 9.206 3.79C8.627 4.04 8.176 4.77 7.273 6.24L4.042 11.5C3.063 13.09 2.574 13.89 2.63 14.55C2.679 15.12 2.972 15.64 3.434 15.98C3.964 16.38 4.899 16.38 6.769 16.38L13.231 16.38C15.101 16.38 16.036 16.38 16.566 15.98C17.028 15.64 17.321 15.12 17.37 14.55C17.426 13.89 16.937 13.09 15.958 11.5ZM10 7.62V10.38'/%3E%3Ccircle cx='10' cy='13' r='.375' fill='%23794c02'/%3E%3C/svg%3E")}
+.callout-lead{position:absolute;left:14px;opacity:0}
+blockquote[data-callout]>:first-child{margin-top:0}
+blockquote[data-callout]>:last-child{margin-bottom:0}
+li>p{margin:.25rem 0}
+li[data-checked]{list-style:none}
+li[data-checked]>:is(p,h1,h2,h3,h4,h5,h6):first-child{display:inline}
+mark{background:#fde5b4}
+mark[data-color=green]{background:#c7eac5}
+mark[data-color=blue]{background:#cfe2f9}
+mark[data-color=pink]{background:#f7d3e0}
+mark[data-color=purple]{background:#e0dcf8}
+mark[data-color=grey]{background:#e1e1de}
+mark[data-color=red]{background:#f9bebe}
+mark[data-color=orange]{background:#f7d9ca}
+mark[data-color=teal]{background:#bfeee5}
+[data-bg-deep]{color-scheme:dark;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+[data-bg-deep] a[href]{color:light-dark(#00e,#9dc8f7)}
+[data-bg-deep] code{background:#fff3;background:light-dark(#f5f4ed,#fff3)}
+a mark[data-bg-deep]{text-decoration:underline}
+[data-bg-deep] figcaption{color:inherit}
+[data-bg-deep] :is(pre,:is(mark,th,[data-bg]):not([data-bg-deep])){color-scheme:light;color:#1f1e1d}
+[data-text-color=red]{color:#a42528;color:light-dark(#a42528,#f17778)}
+[data-text-color=yellow]{color:#895902;color:light-dark(#895902,#e49c06)}
+[data-text-color=green]{color:#006c10;color:light-dark(#006c10,#53c556)}
+[data-text-color=teal]{color:#006674;color:light-dark(#006674,#00c2c9)}
+[data-text-color=purple]{color:#5437b8;color:light-dark(#5437b8,#a89af0)}
+[data-text-color=grey]{color:#5e5e5e;color:light-dark(#5e5e5e,#a4a4a4)}
+[data-text-color=orange]{color:#90370f;color:light-dark(#90370f,#f18a59)}
+[data-text-color=pink]{color:#902552;color:light-dark(#902552,#ee7fac)}
+@supports not (color:light-dark(#000,#fff)){[data-bg-deep] [data-text-color]{color:inherit}}
+[data-door-font=sans]{font-family:system-ui}
+[data-door-font=serif]{font-family:Georgia}
+[data-door-font=mono]{font-family:ui-monospace}
+[data-door-font=arial]{font-family:Arial}
+[data-door-font=courier]{font-family:Courier New}
+[data-door-font=georgia]{font-family:Georgia}
+[data-door-font=helvetica]{font-family:Helvetica}
+[data-door-font=times]{font-family:Times New Roman}
+[data-door-font=verdana]{font-family:Verdana}
+</style>
+</head>
+<body>
+<h1 id="गुबबारे-फोडो---gamehtml">गुब्बारे फोड़ो - game.html</h1>
+<p>इस पूरे कोड को कॉपी करें, नोटपैड में पेस्ट करें और फ़ाइल को game.html नाम से सेव करें। फिर उसे क्रोम में खोलें।</p>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;hi&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, user-scalable=no&quot;&gt;
+&lt;title&gt;गुब्बारे फोड़ो&lt;/title&gt;
+&lt;style&gt;
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; font-family: sans-serif; background: linear-gradient(#7fd6ff, #e8f9ff); overflow: hidden; height: 100vh; user-select: none; }
+  #top { position: fixed; top: 0; left: 0; right: 0; padding: 10px; text-align: center; z-index: 10; background: rgba(255,255,255,0.7); }
+  #target { font-size: 24px; font-weight: bold; color: #c2185b; }
+  #score { font-size: 20px; color: #1565c0; margin-top: 4px; }
+  #game { position: absolute; top: 90px; left: 0; right: 0; bottom: 0; }
+  .balloon { position: absolute; width: 90px; height: 110px; border-radius: 50% 50% 48% 48%; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 38px; cursor: pointer; box-shadow: inset -8px -8px 0 rgba(0,0,0,0.12); }
+  .balloon span { font-size: 15px; font-weight: bold; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.5); }
+  .balloon::after { content: &#39;&#39;; position: absolute; bottom: -22px; width: 2px; height: 22px; background: #666; }
+  .pop { position: absolute; font-size: 30px; pointer-events: none; animation: fly 0.8s ease-out forwards; }
+  @keyframes fly { to { transform: translate(var(--dx), var(--dy)) scale(0.3); opacity: 0; } }
+  #restart { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%); font-size: 28px; padding: 18px 30px; border: none; border-radius: 20px; background: #ff9800; color: #fff; z-index: 20; }
+  #msg { display: none; position: fixed; top: 35%; left: 0; right: 0; text-align: center; font-size: 34px; font-weight: bold; color: #2e7d32; z-index: 20; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div id=&quot;top&quot;&gt;
+  &lt;div id=&quot;target&quot;&gt;&lt;/div&gt;
+  &lt;div id=&quot;score&quot;&gt;अंक: 0 &amp;nbsp; ⭐⭐⭐&lt;/div&gt;
+&lt;/div&gt;
+&lt;div id=&quot;game&quot;&gt;&lt;/div&gt;
+&lt;div id=&quot;msg&quot;&gt;&lt;/div&gt;
+&lt;button id=&quot;restart&quot; onclick=&quot;startGame()&quot;&gt;फिर से खेलो&lt;/button&gt;
+
+&lt;script&gt;
+const animals = [
+  {n:&#39;शेर&#39;, e:&#39;🦁&#39;, c:&#39;#f9a825&#39;, s:&#39;lion&#39;},
+  {n:&#39;घोड़ा&#39;, e:&#39;🐴&#39;, c:&#39;#8d6e63&#39;, s:&#39;horse&#39;},
+  {n:&#39;हाथी&#39;, e:&#39;🐘&#39;, c:&#39;#78909c&#39;, s:&#39;elephant&#39;},
+  {n:&#39;बंदर&#39;, e:&#39;🐵&#39;, c:&#39;#ef6c00&#39;, s:&#39;monkey&#39;},
+  {n:&#39;कुत्ता&#39;, e:&#39;🐶&#39;, c:&#39;#5d4037&#39;, s:&#39;dog&#39;},
+  {n:&#39;बिल्ली&#39;, e:&#39;🐱&#39;, c:&#39;#ec407a&#39;, s:&#39;cat&#39;},
+  {n:&#39;गाय&#39;, e:&#39;🐮&#39;, c:&#39;#43a047&#39;, s:&#39;cow&#39;},
+  {n:&#39;मुर्गा&#39;, e:&#39;🐔&#39;, c:&#39;#e53935&#39;, s:&#39;rooster&#39;}
+];
+let AC, score, target, timer, running;
+const game = document.getElementById(&#39;game&#39;);
+
+function ctx() { if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)(); return AC; }
+
+function tone(type, f1, f2, dur, vol, delay) {
+  const a = ctx(), t = a.currentTime + (delay || 0);
+  const o = a.createOscillator(), g = a.createGain();
+  o.type = type;
+  o.frequency.setValueAtTime(f1, t);
+  o.frequency.exponentialRampToValueAtTime(Math.max(f2, 20), t + dur);
+  g.gain.setValueAtTime(vol, t);
+  g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+  o.connect(g); g.connect(a.destination);
+  o.start(t); o.stop(t + dur);
+}
+
+function noise(dur, vol, freq, delay) {
+  const a = ctx(), t = a.currentTime + (delay || 0);
+  const buf = a.createBuffer(1, a.sampleRate * dur, a.sampleRate);
+  const d = buf.getChannelData(0);
+  for (let i = 0; i &lt; d.length; i++) d[i] = Math.random() * 2 - 1;
+  const s = a.createBufferSource(); s.buffer = buf;
+  const f = a.createBiquadFilter(); f.type = &#39;bandpass&#39;; f.frequency.value = freq;
+  const g = a.createGain();
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+  s.connect(f); f.connect(g); g.connect(a.destination);
+  s.start(t);
+}
+
+const sounds = {
+  lion: () =&gt; { tone(&#39;sawtooth&#39;, 160, 60, 1.0, 0.4); tone(&#39;square&#39;, 120, 50, 1.0, 0.2); noise(1.0, 0.3, 300); },
+  horse: () =&gt; { tone(&#39;sawtooth&#39;, 500, 900, 0.25, 0.25); tone(&#39;sawtooth&#39;, 900, 350, 0.5, 0.25, 0.25); tone(&#39;sawtooth&#39;, 600, 800, 0.2, 0.2, 0.75); },
+  elephant: () =&gt; { tone(&#39;sawtooth&#39;, 300, 700, 0.4, 0.3); tone(&#39;sawtooth&#39;, 700, 400, 0.5, 0.3, 0.4); noise(0.8, 0.1, 800); },
+  monkey: () =&gt; { for (let i = 0; i &lt; 5; i++) tone(&#39;square&#39;, 700 + i * 80, 1000 + i * 60, 0.1, 0.15, i * 0.13); },
+  dog: () =&gt; { tone(&#39;sawtooth&#39;, 400, 200, 0.15, 0.35); tone(&#39;sawtooth&#39;, 400, 200, 0.15, 0.35, 0.28); noise(0.15, 0.15, 900); },
+  cat: () =&gt; { tone(&#39;triangle&#39;, 500, 900, 0.3, 0.3); tone(&#39;triangle&#39;, 900, 500, 0.5, 0.3, 0.3); },
+  cow: () =&gt; { tone(&#39;sawtooth&#39;, 130, 100, 1.1, 0.35); tone(&#39;square&#39;, 135, 95, 1.1, 0.15); },
+  rooster: () =&gt; { tone(&#39;sawtooth&#39;, 500, 900, 0.2, 0.25); tone(&#39;sawtooth&#39;, 900, 1200, 0.2, 0.25, 0.25); tone(&#39;sawtooth&#39;, 1200, 500, 0.6, 0.25, 0.5); }
+};
+
+function speak(text) {
+  if (!(&#39;speechSynthesis&#39; in window)) return;
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = &#39;hi-IN&#39;; u.rate = 0.9;
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+}
+
+function setTarget() {
+  target = animals[Math.floor(Math.random() * animals.length)];
+  document.getElementById(&#39;target&#39;).textContent = target.n + &#39; वाला गुब्बारा फोड़ो! &#39; + target.e;
+}
+
+function updateScore() {
+  const stars = Math.min(3, Math.floor(score / 50));
+  document.getElementById(&#39;score&#39;).innerHTML = &#39;अंक: &#39; + score + &#39; &amp;nbsp; &#39; + &#39;⭐&#39;.repeat(stars) + &#39;☆&#39;.repeat(3 - stars);
+}
+
+function confetti(x, y) {
+  const items = [&#39;🎉&#39;, &#39;✨&#39;, &#39;🎈&#39;, &#39;⭐&#39;];
+  for (let i = 0; i &lt; 8; i++) {
+    const p = document.createElement(&#39;div&#39;);
+    p.className = &#39;pop&#39;;
+    p.textContent = items[i % items.length];
+    p.style.left = x + &#39;px&#39;; p.style.top = y + &#39;px&#39;;
+    p.style.setProperty(&#39;--dx&#39;, (Math.random() * 160 - 80) + &#39;px&#39;);
+    p.style.setProperty(&#39;--dy&#39;, (Math.random() * 160 - 80) + &#39;px&#39;);
+    document.body.appendChild(p);
+    setTimeout(() =&gt; p.remove(), 900);
+  }
+}
+
+function spawn() {
+  if (!running) return;
+  const a = Math.random() &lt; 0.35 ? target : animals[Math.floor(Math.random() * animals.length)];
+  const b = document.createElement(&#39;div&#39;);
+  b.className = &#39;balloon&#39;;
+  b.style.background = a.c;
+  b.innerHTML = a.e + &#39;&lt;span&gt;&#39; + a.n + &#39;&lt;/span&gt;&#39;;
+  const w = game.clientWidth - 100;
+  b.style.left = Math.random() * w + &#39;px&#39;;
+  b.style.top = game.clientHeight + &#39;px&#39;;
+  game.appendChild(b);
+  const speed = 1.2 + Math.random() * 1.2;
+  let y = game.clientHeight;
+  function move() {
+    if (!b.parentNode) return;
+    y -= speed;
+    b.style.top = y + &#39;px&#39;;
+    if (y &lt; -130) b.remove(); else requestAnimationFrame(move);
+  }
+  requestAnimationFrame(move);
+  const pop = (ev) =&gt; {
+    ev.preventDefault();
+    if (!b.parentNode) return;
+    const r = b.getBoundingClientRect();
+    confetti(r.left + 40, r.top + 40);
+    sounds[a.s]();
+    speak(a.n);
+    if (a === target) { score += 10; setTarget(); } else { score += 2; }
+    updateScore();
+    b.remove();
+    if (score &gt;= 150) win();
+  };
+  b.addEventListener(&#39;pointerdown&#39;, pop);
+}
+
+function win() {
+  running = false;
+  clearInterval(timer);
+  const m = document.getElementById(&#39;msg&#39;);
+  m.textContent = &#39;🎉 शाबाश! आप जीत गए! 🎉&#39;;
+  m.style.display = &#39;block&#39;;
+  document.getElementById(&#39;restart&#39;).style.display = &#39;block&#39;;
+  speak(&#39;शाबाश! आप जीत गए!&#39;);
+}
+
+function startGame() {
+  score = 0; running = true;
+  game.innerHTML = &#39;&#39;;
+  document.getElementById(&#39;msg&#39;).style.display = &#39;none&#39;;
+  document.getElementById(&#39;restart&#39;).style.display = &#39;none&#39;;
+  setTarget(); updateScore();
+  clearInterval(timer);
+  timer = setInterval(spawn, 900);
+}
+
+document.body.addEventListener(&#39;pointerdown&#39;, () =&gt; ctx().resume(), { once: true });
+startGame();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+</body>
+</html>
